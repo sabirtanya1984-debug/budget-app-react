@@ -1,83 +1,17 @@
 import { useState, useEffect } from 'react';
-import { FaWallet, FaHome, FaBolt, FaBus, FaUsers, FaCartPlus, FaTrash, FaCalendarAlt, FaCreditCard, FaRobot, FaBook, FaTags, FaMoneyBillWave, FaShoppingBasket, FaUtensils, FaClipboardList, FaTag, FaArrowLeft, FaGlobe } from 'react-icons/fa';
+import { FaWallet, FaHome, FaBolt, FaBus, FaUsers, FaCartPlus, FaTrash, FaCalendarAlt, FaCreditCard, FaRobot, FaBook, FaTags, FaMoneyBillWave, FaShoppingBasket, FaUtensils, FaClipboardList, FaTag, FaArrowLeft, FaCog } from 'react-icons/fa';
 import './App.css';
 
 function App() {
-  // Настройки языка и валюты
   const [lang, setLang] = useState(() => localStorage.getItem('lang') || 'ru');
   const [currency, setCurrency] = useState(() => localStorage.getItem('currency') || '₽');
 
-  // Словари для перевода
   const t = {
     ru: {
-      title: "Мой бюджет",
-      chooseSection: "Выберите раздел:",
-      budget: "Бюджет и расходы",
-      products: "Список продуктов",
-      menu: "Меню и рецепты",
-      notes: "Блокнот",
-      prices: "Мои цены на продукты",
-      back: "На главную",
-      income: "Доход",
-      people: "Человек в семье",
-      nextSalary: "Дата следующей зарплаты",
-      mandatory: "Обязательные платежи",
-      other: "Прочие расходы",
-      calc: "Рассчитать бюджет",
-      summary: "Ваша сводка:",
-      remainder: "Остаток",
-      perPerson: "В день на человека",
-      daysLeft: "Дней до зарплаты",
-      diet: "Тип питания",
-      common: "Обычное",
-      pp: "ПП",
-      halal: "Халяль",
-      diabetes: "Диабет",
-      lowcal: "Низкокалорийное",
-      addDish: "Добавить блюдо",
-      genMenu: "Сгенерировать меню и продукты",
-      noteText: "Что нужно сделать?",
-      addNote: "Добавить заметку",
-      basePrices: "Мои цены на продукты",
-      totalBasket: "Итого базовая корзина",
-      add: "Добавить",
-      name: "Название",
-      price: "Цена",
+      title: "Мой бюджет", chooseSection: "Выберите раздел:", budget: "Бюджет и расходы", products: "Список продуктов", menu: "Меню и рецепты", notes: "Блокнот", prices: "Мои цены на продукты", back: "На главную", income: "Доход", people: "Человек в семье", nextSalary: "Дата следующей зарплаты", mandatory: "Обязательные платежи", other: "Прочие расходы", calc: "Рассчитать бюджет", summary: "Ваша сводка:", remainder: "Остаток", perPerson: "В день на человека", daysLeft: "Дней до зарплаты", diet: "Тип питания", common: "Обычное", pp: "ПП", halal: "Халяль", diabetes: "Диабет", lowcal: "Низкокалорийное", addDish: "Добавить блюдо", genMenu: "Сгенерировать меню и продукты", noteText: "Что нужно сделать?", addNote: "Добавить заметку", basePrices: "Мои цены на продукты", totalBasket: "Итого базовая корзина", add: "Добавить", name: "Название", price: "Цена", settings: "Настройки", langLabel: "Язык", currencyLabel: "Валюта", aiThinking: "Нейросеть подбирает меню...", aiError: "Ошибка нейросети. Проверьте ключ или баланс.", aiAdded: "Нейросеть добавила продуктов в ваш список!"
     },
     en: {
-      title: "My Budget",
-      chooseSection: "Choose a section:",
-      budget: "Budget & Expenses",
-      products: "Products List",
-      menu: "Menu & Recipes",
-      notes: "Notepad",
-      prices: "My Product Prices",
-      back: "Back to Home",
-      income: "Income",
-      people: "Family members",
-      nextSalary: "Next salary date",
-      mandatory: "Mandatory Payments",
-      other: "Other Expenses",
-      calc: "Calculate Budget",
-      summary: "Your Summary:",
-      remainder: "Remainder",
-      perPerson: "Per person per day",
-      daysLeft: "Days until salary",
-      diet: "Diet type",
-      common: "Regular",
-      pp: "Healthy",
-      halal: "Halal",
-      diabetes: "Diabetes",
-      lowcal: "Low-calorie",
-      addDish: "Add dish",
-      genMenu: "Generate menu & products",
-      noteText: "What to do?",
-      addNote: "Add note",
-      basePrices: "My Product Prices",
-      totalBasket: "Total base basket",
-      add: "Add",
-      name: "Name",
-      price: "Price",
+      title: "My Budget", chooseSection: "Choose a section:", budget: "Budget & Expenses", products: "Products List", menu: "Menu & Recipes", notes: "Notepad", prices: "My Product Prices", back: "Back to Home", income: "Income", people: "Family members", nextSalary: "Next salary date", mandatory: "Mandatory Payments", other: "Other Expenses", calc: "Calculate Budget", summary: "Your Summary:", remainder: "Remainder", perPerson: "Per person per day", daysLeft: "Days until salary", diet: "Diet type", common: "Regular", pp: "Healthy", halal: "Halal", diabetes: "Diabetes", lowcal: "Low-calorie", addDish: "Add dish", genMenu: "Generate menu & products", noteText: "What to do?", addNote: "Add note", basePrices: "My Product Prices", totalBasket: "Total base basket", add: "Add", name: "Name", price: "Price", settings: "Settings", langLabel: "Language", currencyLabel: "Currency", aiThinking: "AI is generating a menu...", aiError: "AI error. Check key or balance.", aiAdded: "AI added products to your list!"
     }
   };
 
@@ -89,12 +23,10 @@ function App() {
   const [showOther, setShowOther] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
 
-  // Бюджет
   const [income, setIncome] = useState(() => localStorage.getItem('income') || 0);
   const [people, setPeople] = useState(() => localStorage.getItem('people') || 1);
   const [nextSalaryDate, setNextSalaryDate] = useState(() => localStorage.getItem('nextSalaryDate') || '');
  
-  // Платежи
   const [mortgage, setMortgage] = useState(() => localStorage.getItem('mortgage') || 0);
   const [utilities, setUtilities] = useState(() => localStorage.getItem('utilities') || 0);
   const [credit, setCredit] = useState(() => localStorage.getItem('credit') || 0);
@@ -117,7 +49,6 @@ function App() {
   const [mandatoryColor, setMandatoryColor] = useState(() => localStorage.getItem('mandatoryColor') || '#ff7675');
   const [otherColor, setOtherColor] = useState(() => localStorage.getItem('otherColor') || '#fdcb6e');
 
-  // Корзина
   const [basePrices, setBasePrices] = useState(() => {
     const saved = localStorage.getItem('basePrices');
     return saved ? JSON.parse(saved) : [
@@ -130,8 +61,9 @@ function App() {
   });
 
   const [result, setResult] = useState(null);
+  const [recipe, setRecipe] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
  
-  // Продукты
   const [products, setProducts] = useState(() => {
     const saved = localStorage.getItem('products');
     return saved ? JSON.parse(saved) : [];
@@ -139,7 +71,6 @@ function App() {
   const [productName, setProductName] = useState('');
   const [productPrice, setProductPrice] = useState('');
 
-  // Меню
   const [menu, setMenu] = useState(() => {
     const saved = localStorage.getItem('menu');
     return saved ? JSON.parse(saved) : [];
@@ -148,7 +79,6 @@ function App() {
   const [dishDay, setDishDay] = useState('Понедельник');
   const [dietType, setDietType] = useState(() => localStorage.getItem('dietType') || 'common');
 
-  // Блокнот
   const [notes, setNotes] = useState(() => {
     const saved = localStorage.getItem('notes');
     return saved ? JSON.parse(saved) : [];
@@ -202,34 +132,22 @@ function App() {
     const perPerson = perDay / (Number(people) || 1);
    
     setResult({
-      remainder: remainder,
-      perDay: perDay.toFixed(0),
-      perPerson: perPerson.toFixed(0),
-      totalProducts: totalProducts,
-      foodBudget: foodBudget,
-      totalMandatory: totalMandatory,
-      totalOther: totalOther,
-      totalBaseBasket: totalBaseBasket,
-      daysLeft: daysLeft
+      remainder: remainder, perDay: perDay.toFixed(0), perPerson: perPerson.toFixed(0), totalProducts: totalProducts, foodBudget: foodBudget, totalMandatory: totalMandatory, totalOther: totalOther, totalBaseBasket: totalBaseBasket, daysLeft: daysLeft
     });
   };
 
   const addItem = (name, amount, list, setList, setName, setAmount) => {
     if (!name || !amount) return;
     setList([...list, { id: Date.now(), name, amount: Number(amount) }]);
-    setName('');
-    setAmount('');
+    setName(''); setAmount('');
   };
 
-  const removeItem = (id, list, setList) => {
-    setList(list.filter(item => item.id !== id));
-  };
+  const removeItem = (id, list, setList) => { setList(list.filter(item => item.id !== id)); };
 
   const addProduct = () => {
     if (!productName || !productPrice) return;
     setProducts([...products, { id: Date.now(), name: productName, price: Number(productPrice) }]);
-    setProductName('');
-    setProductPrice('');
+    setProductName(''); setProductPrice('');
   };
 
   const addDish = () => {
@@ -246,26 +164,22 @@ function App() {
       if (!b.date) return -1;
       return new Date(a.date) - new Date(b.date);
     });
-    setNotes(sortedNotes);
-    setNoteText('');
-    setNoteDate('');
+    setNotes(sortedNotes); setNoteText(''); setNoteDate('');
   };
 
   const getDaysLeft = (dateString) => {
     if (!dateString) return '';
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
+    const today = new Date(); today.setHours(0, 0, 0, 0);
     const eventDate = new Date(dateString);
     const diffTime = eventDate - today;
     const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-   
     if (diffDays === 0) return lang === 'ru' ? 'Сегодня!' : 'Today!';
     if (diffDays === 1) return lang === 'ru' ? 'Завтра!' : 'Tomorrow!';
     if (diffDays < 0) return lang === 'ru' ? 'Просрочено' : 'Overdue';
     return lang === 'ru' ? `Через ${diffDays} дн.` : `In ${diffDays} days`;
   };
 
-  const generateMenuAndProducts = () => {
+  const generateMenuAndProducts = async () => {
     if (!result) {
       alert(lang === 'ru' ? "Сначала рассчитайте бюджет!" : "Calculate budget first!");
       return;
@@ -275,14 +189,84 @@ function App() {
       return;
     }
 
-    const demoProducts = [
-      { id: Date.now() + 1, name: `Курица`, price: basePrices[3].price },
-      { id: Date.now() + 2, name: `Овощи`, price: 150 },
-      { id: Date.now() + 3, name: `Крупа`, price: basePrices[4].price }
-    ];
+    setIsLoading(true);
+    setRecipe(text.aiThinking);
+
+    const apiKey = 'sk-7c008be91527410f9eecb24bf0351de0';
    
-    setProducts([...products, ...demoProducts]);
-    alert(lang === 'ru' ? `Продукты добавлены!` : `Products added!`);
+    const prompt = `Ты — профессиональный диетолог и финансовый помощник.
+Мой бюджет на продукты: ${result.foodBudget} руб. Нас ${people} человек.
+Тип питания: ${dietType}. Мне нужно растянуть эти деньги до следующей зарплаты.
+
+Твоя задача — составить подробное меню на неделю (с понедельника по воскресенье).
+Для каждого дня напиши:
+- Завтрак (название блюда и краткий рецепт)
+- Обед (название блюда и краткий рецепт)
+- Ужин (название блюда и краткий рецепт)
+
+А в самом конце добавь список продуктов, которые нужно купить для этого меню, с примерными ценами.
+Ответь строго в таком формате:
+
+МЕНЮ:
+📅 Понедельник:
+- Завтрак: [Блюдо]. Рецепт: [Кратко 2-3 предложения].
+- Обед: [Блюдо]. Рецепт: [Кратко].
+- Ужин: [Блюдо]. Рецепт: [Кратко].
+(и так для всех 7 дней)
+
+ПРОДУКТЫ:
+- Название продукта | Цена (руб)
+- ...`;
+
+    try {
+      const response = await fetch("https://api.deepseek.com/chat/completions", {
+        method: "POST",
+        headers: {
+          "Authorization": `Bearer ${apiKey}`,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          model: "deepseek-chat",
+          messages: [
+            { role: "system", content: "Ты профессиональный диетолог и финансовый консультант." },
+            { role: "user", content: prompt }
+          ]
+        })
+      });
+
+      const data = await response.json();
+     
+      if (data.error) throw new Error(data.error.message);
+
+      const aiText = data.choices[0].message.content;
+      setRecipe(aiText);
+     
+      const productsPart = aiText.split('ПРОДУКТЫ:')[1];
+      if (productsPart) {
+        const lines = productsPart.trim().split('\n');
+        const newProducts = [];
+       
+        lines.forEach(line => {
+          if (line.includes('|')) {
+            const [name, priceStr] = line.split('|');
+            const price = parseInt(priceStr.replace(/[^0-9]/g, ''));
+            if (name && !isNaN(price)) {
+              newProducts.push({ id: Date.now() + Math.random(), name: name.trim(), price: price });
+            }
+          }
+        });
+
+        if (newProducts.length > 0) {
+          setProducts([...products, ...newProducts]);
+          alert(text.aiAdded);
+        }
+      }
+    } catch (error) {
+      console.error(error);
+      setRecipe(text.aiError);
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   const BackButton = () => (
@@ -296,35 +280,19 @@ function App() {
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
         <h1 style={{ margin: 0, fontSize: '24px' }}>{text.title}</h1>
         <button onClick={() => setShowSettings(!showSettings)} style={{ background: 'rgba(255,255,255,0.1)', width: 'auto', padding: '8px 12px' }}>
-          <FaGlobe size={20} color="#74b9ff" />
+          <FaCog size={20} color="#74b9ff" />
         </button>
       </div>
 
       {showSettings && (
         <div style={{ background: 'rgba(0,0,0,0.6)', padding: '15px', borderRadius: '10px', marginBottom: '15px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
-          <div>
-            <label>Язык / Language:</label>
-            <select value={lang} onChange={(e) => setLang(e.target.value)} style={{ width: '100%', marginTop: '5px' }}>
-              <option value="ru">Русский</option>
-              <option value="en">English</option>
-            </select>
-          </div>
-          <div>
-            <label>Валюта / Currency:</label>
-            <select value={currency} onChange={(e) => setCurrency(e.target.value)} style={{ width: '100%', marginTop: '5px' }}>
-              <option value="₽">Рубль (₽)</option>
-              <option value="сум">Сум (сум)</option>
-              <option value="тг">Тенге (тг)</option>
-              <option value="$">Доллар ($)</option>
-              <option value="€">Евро (€)</option>
-            </select>
-          </div>
+          <div><label>{text.langLabel}:</label><select value={lang} onChange={(e) => setLang(e.target.value)} style={{ width: '100%', marginTop: '5px' }}><option value="ru">Русский</option><option value="en">English</option></select></div>
+          <div><label>{text.currencyLabel}:</label><select value={currency} onChange={(e) => setCurrency(e.target.value)} style={{ width: '100%', marginTop: '5px' }}><option value="₽">Рубль (₽)</option><option value="сум">Сум (сум)</option><option value="тг">Тенге (тг)</option><option value="$">Доллар ($)</option><option value="€">Евро (€)</option></select></div>
         </div>
       )}
 
       {activeTab === 'home' && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
-         
           {result && (
             <div style={{ background: 'rgba(255, 255, 255, 0.1)', padding: '15px', borderRadius: '15px', marginBottom: '15px', border: '1px solid #a29bfe' }}>
               <h3 style={{ margin: '0 0 10px 0', fontSize: '16px', color: '#a29bfe' }}>{text.summary}</h3>
@@ -333,33 +301,12 @@ function App() {
               <p style={{ margin: '5px 0', fontSize: '15px' }}>{text.daysLeft}: <b style={{ color: '#ff7675' }}>{result.daysLeft}</b></p>
             </div>
           )}
-
           <p style={{ textAlign: 'center', color: '#ddd', marginBottom: '10px', fontSize: '16px' }}>{text.chooseSection}</p>
-         
-          <button onClick={() => setActiveTab('budget')} style={{ background: 'rgba(0, 184, 148, 0.2)', border: '1px solid #00b894', display: 'flex', alignItems: 'center', gap: '15px', padding: '15px', fontSize: '18px', borderRadius: '15px' }}>
-            <img src="/budget.png" alt="Budget" style={{ width: '50px', height: '50px', objectFit: 'cover', borderRadius: '10px' }} />
-            {text.budget}
-          </button>
-         
-          <button onClick={() => setActiveTab('products')} style={{ background: 'rgba(225, 112, 85, 0.2)', border: '1px solid #e17055', display: 'flex', alignItems: 'center', gap: '15px', padding: '15px', fontSize: '18px', borderRadius: '15px' }}>
-            <img src="/products.png" alt="Products" style={{ width: '50px', height: '50px', objectFit: 'cover', borderRadius: '10px' }} />
-            {text.products}
-          </button>
-         
-          <button onClick={() => setActiveTab('menu')} style={{ background: 'rgba(253, 203, 110, 0.2)', border: '1px solid #fdcb6e', display: 'flex', alignItems: 'center', gap: '15px', padding: '15px', fontSize: '18px', borderRadius: '15px' }}>
-            <img src="/menu.png" alt="Menu" style={{ width: '50px', height: '50px', objectFit: 'cover', borderRadius: '10px' }} />
-            {text.menu}
-          </button>
-         
-          <button onClick={() => setActiveTab('notes')} style={{ background: 'rgba(116, 185, 255, 0.2)', border: '1px solid #74b9ff', display: 'flex', alignItems: 'center', gap: '15px', padding: '15px', fontSize: '18px', borderRadius: '15px' }}>
-            <img src="/notes.png" alt="Notes" style={{ width: '50px', height: '50px', objectFit: 'cover', borderRadius: '10px' }} />
-            {text.notes}
-          </button>
-         
-          <button onClick={() => setActiveTab('prices')} style={{ background: 'rgba(253, 121, 168, 0.2)', border: '1px solid #fd79a8', display: 'flex', alignItems: 'center', gap: '15px', padding: '15px', fontSize: '18px', borderRadius: '15px' }}>
-            <img src="/prices.png" alt="Prices" style={{ width: '50px', height: '50px', objectFit: 'cover', borderRadius: '10px' }} />
-            {text.prices}
-          </button>
+          <button onClick={() => setActiveTab('budget')} style={{ background: 'rgba(0, 184, 148, 0.2)', border: '1px solid #00b894', display: 'flex', alignItems: 'center', gap: '15px', padding: '15px', fontSize: '18px', borderRadius: '15px' }}><img src="/budget.png" alt="Budget" style={{ width: '50px', height: '50px', objectFit: 'cover', borderRadius: '10px' }} />{text.budget}</button>
+          <button onClick={() => setActiveTab('products')} style={{ background: 'rgba(225, 112, 85, 0.2)', border: '1px solid #e17055', display: 'flex', alignItems: 'center', gap: '15px', padding: '15px', fontSize: '18px', borderRadius: '15px' }}><img src="/products.png" alt="Products" style={{ width: '50px', height: '50px', objectFit: 'cover', borderRadius: '10px' }} />{text.products}</button>
+          <button onClick={() => setActiveTab('menu')} style={{ background: 'rgba(253, 203, 110, 0.2)', border: '1px solid #fdcb6e', display: 'flex', alignItems: 'center', gap: '15px', padding: '15px', fontSize: '18px', borderRadius: '15px' }}><img src="/menu.png" alt="Menu" style={{ width: '50px', height: '50px', objectFit: 'cover', borderRadius: '10px' }} />{text.menu}</button>
+          <button onClick={() => setActiveTab('notes')} style={{ background: 'rgba(116, 185, 255, 0.2)', border: '1px solid #74b9ff', display: 'flex', alignItems: 'center', gap: '15px', padding: '15px', fontSize: '18px', borderRadius: '15px' }}><img src="/notes.png" alt="Notes" style={{ width: '50px', height: '50px', objectFit: 'cover', borderRadius: '10px' }} />{text.notes}</button>
+          <button onClick={() => setActiveTab('prices')} style={{ background: 'rgba(253, 121, 168, 0.2)', border: '1px solid #fd79a8', display: 'flex', alignItems: 'center', gap: '15px', padding: '15px', fontSize: '18px', borderRadius: '15px' }}><img src="/prices.png" alt="Prices" style={{ width: '50px', height: '50px', objectFit: 'cover', borderRadius: '10px' }} />{text.prices}</button>
         </div>
       )}
 
@@ -369,10 +316,8 @@ function App() {
           <div style={{ background: 'rgba(0, 184, 148, 0.4)', padding: '15px', borderRadius: '10px', marginBottom: '20px' }}>
             <label><FaWallet /> {text.income} ({currency}):</label>
             <input type="number" value={income} onChange={(e) => setIncome(e.target.value)} style={{ fontSize: '18px', marginBottom: '10px' }} />
-           
             <label><FaUsers /> {text.people}:</label>
             <input type="number" value={people} onChange={(e) => setPeople(e.target.value)} style={{ marginBottom: '10px' }} />
-
             <label><FaCalendarAlt /> {text.nextSalary}:</label>
             <input type="date" value={nextSalaryDate} onChange={(e) => setNextSalaryDate(e.target.value)} />
           </div>
@@ -388,7 +333,7 @@ function App() {
           </div>
          
           {showMandatory && (
-            <div style={{ background: 'rgba(255, 255, 255, 0.05)', padding: '15px', borderRadius: '10px', marginBottom: '20px' }}>
+            <div style={{ background: 'rgba(255,255,255,0.05)', padding: '15px', borderRadius: '10px', marginBottom: '20px' }}>
               <div className="input-group"><label><FaHome /> Ипотека ({currency}):</label><input type="number" value={mortgage} onChange={(e) => setMortgage(e.target.value)} /></div>
               <div className="input-group"><label><FaBolt /> Коммуналка ({currency}):</label><input type="number" value={utilities} onChange={(e) => setUtilities(e.target.value)} /></div>
               <div className="input-group"><label><FaCreditCard /> Кредиты ({currency}):</label><input type="number" value={credit} onChange={(e) => setCredit(e.target.value)} /></div>
@@ -396,7 +341,7 @@ function App() {
               <hr style={{ margin: '15px 0', border: `1px dashed ${mandatoryColor}` }} />
               <label style={{ color: mandatoryColor, fontSize: '14px' }}>{text.add}:</label>
               <div style={{ display: 'flex', gap: '10px', marginTop: '10px' }}>
-                <input type="text" placeholder={text.name} value={mandatoryName} onChange={(e) => setMandatoryName(e.target.value)} style={{ flex: 2 }} />
+              <input type="text" placeholder={text.name} value={mandatoryName} onChange={(e) => setMandatoryName(e.target.value)} style={{ flex: 2 }} />
                 <input type="number" placeholder={text.price} value={mandatoryAmount} onChange={(e) => setMandatoryAmount(e.target.value)} style={{ flex: 1 }} />
               </div>
               <button onClick={() => addItem(mandatoryName, mandatoryAmount, customMandatory, setCustomMandatory, setMandatoryName, setMandatoryAmount)} style={{ background: mandatoryColor, marginTop: '10px', padding: '10px' }}>{text.add}</button>
@@ -477,6 +422,7 @@ function App() {
         <div>
           <BackButton />
           <h2><FaCalendarAlt /> {text.menu}</h2>
+         
           <div style={{ marginBottom: '15px', background: 'rgba(255,255,255,0.1)', padding: '10px', borderRadius: '8px' }}>
             <label>{text.diet}:</label>
             <select value={dietType} onChange={(e) => setDietType(e.target.value)} style={{ width: '100%', marginTop: '5px' }}>
@@ -487,6 +433,7 @@ function App() {
               <option value="lowcal">{text.lowcal}</option>
             </select>
           </div>
+
           <div style={{ display: 'flex', gap: '10px' }}>
             <input type="text" placeholder="Блюдо" value={dishName} onChange={(e) => setDishName(e.target.value)} />
             <select value={dishDay} onChange={(e) => setDishDay(e.target.value)}>
@@ -580,4 +527,4 @@ function App() {
   );
 }
 
-export default App;
+export default App;  
