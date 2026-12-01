@@ -129,18 +129,51 @@ button:hover {
 /* --- АДАПТИВНОСТЬ ДЛЯ МОБИЛЬНЫХ ТЕЛЕФОНОВ --- */
 @media (max-width: 600px) {
   body {
-    padding: 10px; /* Уменьшаем отступы по краям на телефоне */
-  }
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-image: url('/bg.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  margin: 0;
+  padding: 10px; /* Небольшой отступ от краев */
+  display: flex;
+  justify-content: center;
+  align-items: flex-start; /* Прижимаем карточку к верху */
+  min-height: 100vh;
+}
 
-  .app-container {
-    padding: 20px 15px; /* Чуть уменьшаем внутренние отступы карточки */
-    border-radius: 15px;
-  }
+.app-container {
+  background: rgba(30, 30, 30, 0.9); /* Сделали чуть темнее для читаемости */
+  padding: 10px 15px; /* Уменьшили отступы внутри */
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+  width: 100%;
+  max-width: 380px; /* Чуть уже для телефона */
+  max-height: 95vh; /* Ограничиваем высоту экраном */
+  overflow-y: auto; /* Прокрутка только внутри карточки */
+}
 
+/* Уменьшаем поля ввода */
+input, select {
+  padding: 6px 10px;
+  margin-bottom: 5px;
+  font-size: 13px;
+  height: 30px;
+}
+
+/* Уменьшаем кнопки */
+button {
+  padding: 8px 10px;
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+h1 { font-size: 18px; margin: 5px 0 10px 0; text-align: center; }
+h2 { font-size: 15px; margin: 5px 0; }
+label { font-size: 12px; margin-top: 5px; }
   h1 {
     font-size: 24px; /* Чуть уменьшаем заголовок */
   }
-
   /* Делаем так, чтобы поля ввода и селект (выпадающий список)
      на маленьком экране вставали друг под другом, а не в одну строку */
   .menu-controls {

@@ -19,7 +19,7 @@ function App() {
   const daysOfWeek = ['Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота', 'Воскресенье'];
 
   const [activeTab, setActiveTab] = useState('home');
-  const [showMandatory, setShowMandatory] = useState(true);
+  const [showMandatory, setShowMandatory] = useState(false);
   const [showOther, setShowOther] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
 
@@ -107,34 +107,48 @@ function App() {
     localStorage.setItem('basePrices', JSON.stringify(basePrices));
   }, [lang, currency, income, people, nextSalaryDate, mortgage, utilities, credit, transport, customMandatory, other, products, menu, notes, dietType, mandatoryColor, otherColor, basePrices]);
 
-  const calculate = () => {
-    const totalProducts = products.reduce((sum, p) => sum + Number(p.price), 0);
-    const totalFixed = Number(mortgage) + Number(utilities) + Number(credit) + Number(transport);
-    const totalCustom = customMandatory.reduce((sum, p) => sum + Number(p.amount), 0);
-    const totalOther = other.reduce((sum, p) => sum + Number(p.amount), 0);
-    const totalMandatory = totalFixed + totalCustom;
-    const totalBaseBasket = basePrices.reduce((sum, p) => sum + Number(p.price), 0);
+ const calculate = () => {
+  const totalProducts = products.reduce((sum, p) => sum + Number(p.price || 0), 0);
+  const totalFixed = Number(mortgage || 0) + Number(utilities || 0) + Number(credit || 0) + Number(transport || 0);
+  const totalCustom = customMandatory.reduce((sum, p) => sum + Number(p.amount || 0), 0);
+ 
+  // Защита на случай, если other не массив
+  const safeOther = Array.isArray(other) ? other : [];
+  const totalOther = safeOther.reduce((sum, p) => sum + Number(p.amount || 0), 0);
+ 
+  const totalMandatory = totalFixed + totalCustom;
+ 
+  const safeBasePrices = Array.isArray(basePrices) ? basePrices : [];
+  const totalBaseBasket = safeBasePrices.reduce((sum, p) => sum + Number(p.price || 0), 0);
 
-    const remainder = Number(income) - totalMandatory - totalOther;
-    const foodBudget = remainder - totalProducts;
-   
-    let daysLeft = 30;
-    if (nextSalaryDate) {
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
-      const salaryDate = new Date(nextSalaryDate);
-      const diffTime = salaryDate - today;
-      const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-      if (diffDays > 0) daysLeft = diffDays;
-    }
+  const remainder = Number(income || 0) - totalMandatory - totalOther;
+  const foodBudget = remainder - totalProducts;
+ 
+  let daysLeft = 30;
+  if (nextSalaryDate) {
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const salaryDate = new Date(nextSalaryDate);
+    const diffTime = salaryDate - today;
+    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+    if (diffDays > 0) daysLeft = diffDays;
+  }
 
-    const perDay = remainder / daysLeft;
-    const perPerson = perDay / (Number(people) || 1);
-   
-    setResult({
-      remainder: remainder, perDay: perDay.toFixed(0), perPerson: perPerson.toFixed(0), totalProducts: totalProducts, foodBudget: foodBudget, totalMandatory: totalMandatory, totalOther: totalOther, totalBaseBasket: totalBaseBasket, daysLeft: daysLeft
-    });
-  };
+  const perDay = remainder / daysLeft;
+  const perPerson = perDay / (Number(people) || 1);
+ 
+  setResult({
+    remainder: remainder,
+    perDay: perDay.toFixed(0),
+    perPerson: perPerson.toFixed(0),
+    totalProducts: totalProducts,
+    foodBudget: foodBudget,
+    totalMandatory: totalMandatory,
+    totalOther: totalOther,
+    totalBaseBasket: totalBaseBasket,
+    daysLeft: daysLeft
+  });
+};
 
   const addItem = (name, amount, list, setList, setName, setAmount) => {
     if (!name || !amount) return;
@@ -196,26 +210,26 @@ function App() {
    
     const prompt = `Ты — профессиональный диетолог и финансовый помощник.
 Мой бюджет на продукты: ${result.foodBudget} руб. Нас ${people} человек.
-Тип питания: ${dietType}. Мне нужно растянуть эти деньги до следующей зарплаты.
+Тип питания: ${dietType}.
+Мне нужно растянуть эти деньги до следующей зарплаты (осталось ${result.daysLeft} дней).
 
-Твоя задача — составить подробное меню на неделю (с понедельника по воскресенье).
-Для каждого дня напиши:
-- Завтрак (название блюда и краткий рецепт)
-- Обед (название блюда и краткий рецепт)
-- Ужин (название блюда и краткий рецепт)
+Составь меню на КАЖДЫЙ день. Для каждого дня напиши:
+📅 День (например, Понедельник):
+- Завтрак: [Название блюда]
+- Обед: [Название блюда]
+- Ужин: [Название блюда]
 
-А в самом конце добавь список продуктов, которые нужно купить для этого меню, с примерными ценами.
-Ответь строго в таком формате:
+А в самом конце добавь список продуктов, которые нужно купить для этого меню, с примерными ценами (в формате Название | Цена).
 
+Ответь строго в таком формате, без лишних слов:
 МЕНЮ:
-📅 Понедельник:
-- Завтрак: [Блюдо]. Рецепт: [Кратко 2-3 предложения].
-- Обед: [Блюдо]. Рецепт: [Кратко].
-- Ужин: [Блюдо]. Рецепт: [Кратко].
-(и так для всех 7 дней)
+📅 День 1:
+- Завтрак: ...
+- Обед: ...
+- Ужин: ...
 
 ПРОДУКТЫ:
-- Название продукта | Цена (руб)
+- Название | Цена
 - ...`;
 
     try {
@@ -313,15 +327,18 @@ function App() {
       {activeTab === 'budget' && (
         <div>
           <BackButton />
-          <div style={{ background: 'rgba(0, 184, 148, 0.4)', padding: '15px', borderRadius: '10px', marginBottom: '20px' }}>
-            <label><FaWallet /> {text.income} ({currency}):</label>
-            <input type="number" value={income} onChange={(e) => setIncome(e.target.value)} style={{ fontSize: '18px', marginBottom: '10px' }} />
-            <label><FaUsers /> {text.people}:</label>
-            <input type="number" value={people} onChange={(e) => setPeople(e.target.value)} style={{ marginBottom: '10px' }} />
-            <label><FaCalendarAlt /> {text.nextSalary}:</label>
-            <input type="date" value={nextSalaryDate} onChange={(e) => setNextSalaryDate(e.target.value)} />
-          </div>
-         
+          <div style={{ background: 'rgba(0, 184, 148, 0.4)', padding: '10px', borderRadius: '10px', marginBottom: '10px' }}>
+  <label><FaWallet /> {text.income} ({currency}):</label>
+  <input type="number" value={income} onChange={(e) => setIncome(e.target.value)} style={{ fontSize: '16px', marginBottom: '5px', background: 'rgba(255,255,255,0.9)', color: '#333' }} />
+ 
+  <label><FaUsers /> {text.people}:</label>
+  <input type="number" value={people} onChange={(e) => setPeople(e.target.value)} style={{ background: 'rgba(255,255,255,0.9)', color: '#333', marginBottom: '5px' }} />
+
+  <label><FaCalendarAlt /> {text.nextSalary}:</label>
+  <input type="date" value={nextSalaryDate} onChange={(e) => setNextSalaryDate(e.target.value)} style={{ background: 'rgba(255,255,255,0.9)', color: '#333' }} />
+</div>
+
+        
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '10px' }}>
             <button onClick={() => setShowMandatory(!showMandatory)} style={{ background: mandatoryColor, flex: 1, display: 'flex', justifyContent: 'space-between', padding: '15px' }}>
               <span>🔴 {text.mandatory}</span> <span>{showMandatory ? '▲' : '▼'}</span>
@@ -475,7 +492,43 @@ function App() {
           </div>
         </div>
       )}
-
+{/* Всплывающее окно с меню */}
+{recipe && (
+  <div style={{
+    position: 'fixed',
+    top: 0, left: 0, right: 0, bottom: 0,
+    background: 'rgba(0, 0, 0, 0.8)',
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center',
+    zIndex: 1000,
+    padding: '15px'
+  }}>
+    <div style={{
+      background: '#2c3e50',
+      padding: '20px',
+      borderRadius: '15px',
+      maxWidth: '500px',
+      width: '100%',
+      maxHeight: '85vh',
+      overflowY: 'auto',
+      position: 'relative'
+    }}>
+      <button
+        onClick={() => setRecipe('')}
+        style={{ position: 'absolute', top: '10px', right: '10px', background: '#ff7675', width: 'auto', padding: '5px 10px', fontSize: '12px' }}
+      >
+        ✕ Закрыть
+      </button>
+      <h2 style={{ marginTop: 0, color: '#a29bfe', fontSize: '18px' }}>Меню на {result?.daysLeft} дней</h2>
+      {isLoading ? (
+        <p style={{ color: '#fff' }}>Нейросеть печатает...</p>
+      ) : (
+        <p style={{ whiteSpace: 'pre-wrap', lineHeight: '1.5', color: '#fff', fontSize: '14px' }}>{recipe}</p>
+      )}
+    </div>
+  </div>
+)}
       {activeTab === 'notes' && (
         <div>
           <BackButton />
